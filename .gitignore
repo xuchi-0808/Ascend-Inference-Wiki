@@ -23,3 +23,6 @@ __pycache__/
 /progress.md
 /findings.md
 /.planning/
+
+# ZCode 本地会话计划文件（纯本地工作文件）
+/.zcode/
