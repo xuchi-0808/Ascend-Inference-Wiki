@@ -146,7 +146,7 @@ frontmatter 加 `status` 字段（取值 `draft` / `accepted` / `superseded`）�
 
 ## 7. 提交方式
 
-**仓库维护者**使用长期分支 `dev`。所有改动都必须通过 `dev` → `master` 的 PR 合入，禁止直接在 `master` 上提交或向其推送。开始工作前同步主线，合并后核对 PR 编号和合并提交，保留 `dev` 并将其快进到合并后的主线。
+所有改动必须通过 PR 合入 `master`，禁止直接向主线推送。
 
 **外部贡献者**在自己的 fork 中新建分支。
 
