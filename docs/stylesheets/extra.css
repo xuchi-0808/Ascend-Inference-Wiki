@@ -272,6 +272,83 @@ body,
   margin-left: 2px;
 }
 
+.figure-zoom {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  color: var(--md-default-fg-color--light);
+}
+.figure-zoom img {
+  display: block;
+  margin: auto;
+}
+.figure-zoom span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.figure-zoom span svg {
+  width: 17px;
+  height: 17px;
+}
+.figure-zoom:hover {
+  color: var(--md-accent-fg-color);
+}
+.figure-viewer {
+  max-width: 96vw;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.figure-viewer::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+.figure-viewer form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  font-size: 14px;
+}
+.figure-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.figure-viewer form span {
+  color: var(--md-default-fg-color--light);
+}
+.figure-viewer div {
+  max-height: calc(94dvh - 44px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+}
+.figure-viewer img {
+  display: block;
+  max-width: 1440px;
+}
+@media (min-width: 1084px) {
+  .figure-viewer form span {
+    display: none;
+  }
+  .figure-viewer img {
+    max-width: min(94vw, 1440px);
+  }
+}
+html:has(.figure-viewer[open]) {
+  overflow: hidden;
+}
+
 /* ---------- 首页：想看什么内容 → 提 issue ---------- */
 /* 底色用强调色的半透明层，亮/暗色自动各取各的；描边与 News 表格同一圈 */
 .issue-cta {

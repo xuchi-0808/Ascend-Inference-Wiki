@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% set heading = page.toc | first if page and page.meta.title_from_h1 %}
+  {% if heading and heading.level == 1 %}
+    <title>{{ heading.title | striptags | e }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {#-
   全站公告横幅（announcement bar）
 
@@ -96,4 +105,23 @@
     })();
   </script>
   {%- endif -%}
+{% endblock %}
+
+{% block scripts %}
+  {% if page and page.content and '<img ' in page.content %}
+    <template id="figure-zoom">
+      <button class="figure-zoom" type="button" aria-haspopup="dialog">
+        <span class="md-icon">{% include ".icons/material/magnify-plus-outline.svg" %}放大查看</span>
+      </button>
+    </template>
+    <dialog class="figure-viewer" aria-label="查看大图">
+      <form method="dialog">
+        <a target="_blank" rel="noopener">打开原图 ↗</a>
+        <span>滑动查看细节</span>
+        <button class="md-icon" aria-label="关闭大图" autofocus>{% include ".icons/material/close.svg" %}</button>
+      </form>
+      <div tabindex="0" role="region" aria-label="可滚动的图片"><img alt=""></div>
+    </dialog>
+  {% endif %}
+  {{ super() }}
 {% endblock %}

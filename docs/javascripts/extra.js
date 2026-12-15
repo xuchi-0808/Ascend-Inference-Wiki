@@ -10,3 +10,32 @@ function moveAuthors() {
 }
 document.addEventListener("DOMContentLoaded", moveAuthors);
 document.addEventListener("DOMContentSwitch", moveAuthors);
+
+function initFigureViewer() {
+  const viewer = document.querySelector(".figure-viewer");
+  if (!viewer || !viewer.showModal) return;
+
+  const template = document.getElementById("figure-zoom");
+  const enlarged = viewer.querySelector("img");
+  const original = viewer.querySelector("a");
+  const images = document.querySelectorAll("article.md-content__inner p > img:only-child");
+  images.forEach(image => {
+    if (image.parentElement.textContent.trim() || image.closest("a, button")) return;
+
+    const button = template.content.firstElementChild.cloneNode(true);
+    image.replaceWith(button);
+    button.prepend(image);
+    button.addEventListener("click", () => {
+      enlarged.src = image.currentSrc || image.src;
+      enlarged.alt = image.alt;
+      enlarged.style.width = `${Math.max(image.naturalWidth, image.clientWidth * 1.5)}px`;
+      original.href = enlarged.src;
+      viewer.showModal();
+      enlarged.parentElement.scrollTo(0, 0);
+    });
+  });
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
+document.addEventListener("DOMContentLoaded", initFigureViewer);

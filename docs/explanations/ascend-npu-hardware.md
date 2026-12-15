@@ -1,6 +1,6 @@
 ---
 description: 结合昇腾 A2、A3 和 A5，图解大模型推理中的计算核、内存带宽、任务调度、集合通信与超节点互联。
-template: illustrated.html
+title_from_h1: true
 date: 2026-12-15
 tags:
   - NPU
