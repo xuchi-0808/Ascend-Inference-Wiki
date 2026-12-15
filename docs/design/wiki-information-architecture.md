@@ -107,4 +107,4 @@ tag 是「逃生舱」：任何目录装不下的多对多关系，全走 tag，
 - [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) 9.7+
 - 插件：`tags`（跨分类主题索引）+ `blog`（归档 / 分类 / 作者卡片，阅读时间关闭因 CJK 不准）
 - `meta` 插件必须在 `blog` 之前（顺序重要，否则默认值不生效）
-- `tags.md` 用 `<!-- material/tags -->` 标记自动渲染索引
+- `tags.md` 用 <code>&lt;!-- material/tags --&gt;</code> 标记自动渲染索引
