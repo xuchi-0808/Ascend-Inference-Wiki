@@ -146,10 +146,13 @@ frontmatter 加 `status` 字段（取值 `draft` / `accepted` / `superseded`）�
 
 ## 7. 提交方式
 
-1. Fork 仓库 → 新建分支
-2. 写文档：放对分类、加 frontmatter、套模板
-3. 本地验证：`mkdocs build` 无 error；`markdownlint-cli` 对改动文件无报错（若用 `markdownlint-cli2` 需自行迁移禁用规则配置，否则对已禁用规则报假阳性）
-4. 提交 PR
+**仓库维护者**使用长期分支 `dev`。所有改动都必须通过 `dev` → `master` 的 PR 合入，禁止直接在 `master` 上提交或向其推送。开始工作前同步主线，合并后核对 PR 编号和合并提交，保留 `dev` 并将其快进到合并后的主线。
+
+**外部贡献者**在自己的 fork 中新建分支。
+
+1. 写文档：放对分类、加 frontmatter、套模板
+2. 本地验证：`mkdocs build` 无 error；`markdownlint-cli` 对改动文件无报错（若用 `markdownlint-cli2` 需自行迁移禁用规则配置，否则对已禁用规则报假阳性）
+3. 向本仓库提交 PR
 
 内容红线：文档**不含敏感信息**（账号、密码、内网 IP 等）。
 
