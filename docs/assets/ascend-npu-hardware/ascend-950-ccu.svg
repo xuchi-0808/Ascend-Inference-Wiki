@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="836" viewBox="0 0 1040 836"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">昇腾 950 的集合通信加速单元 CCU</title>
+  <desc id="description">上半部分参考《昇腾 950 NPU 架构白皮书》图 4-14（PDF 第 33 页）绘制。管理模块 CCUM 解析指令，调用 CCUA 的规约单元或通过 URMA 搬运数据。下半部分以两种求和规约实现为例。第一种由 AIV 计算并在本卡内存中读写部分和。第二种采用 CCU MS 模式，规约单元负责累加，片上暂存区保留部分和，最后将结果写回本卡内存。</desc>
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#45586b"/>
+    </marker>
+    <marker id="start" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="7" orient="auto">
+      <path d="M14 0 L0 7 L14 14 Z" fill="#45586b"/>
+    </marker>
+    <g id="ellipsis" fill="#45586b">
+      <circle cx="-11" r="3"/>
+      <circle r="3"/>
+      <circle cx="11" r="3"/>
+    </g>
+    <g id="agent">
+      <rect width="356" height="156" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <text x="20" y="37" text-anchor="start">执行模块 CCUA</text>
+      <g fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2">
+        <rect x="37" y="52" width="154" height="74" rx="9"/>
+        <rect x="31" y="57" width="154" height="74" rx="9"/>
+        <rect x="25" y="62" width="154" height="74" rx="9"/>
+        <rect x="19" y="67" width="154" height="74" rx="9"/>
+      </g>
+      <rect x="203" y="67" width="136" height="74" rx="9" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+      <text x="96" y="98" font-size="23">片上暂存区</text>
+      <text x="271" y="98" font-size="23">规约单元</text>
+      <g font-size="21" font-weight="500" fill="#45586b">
+        <text x="96" y="125">Memory Slice</text>
+        <text x="271" y="125">Reduce Unit</text>
+      </g>
+    </g>
+    <g id="port">
+      <rect width="208" height="48" rx="9" fill="#ffffff" stroke="#8ba9ca" stroke-width="2"/>
+      <text x="104" y="32" font-size="23">端口（Port）</text>
+    </g>
+    <g id="reduction-lane">
+      <rect width="224" height="64" rx="9" fill="#f5f8fb" stroke="#a2b3c4" stroke-width="2"/>
+      <text x="112" y="41">来自其他卡的数据</text>
+      <path d="M225 32 H287" stroke="#45586b" stroke-width="4" marker-end="url(#end)"/>
+      <rect x="296" width="300" height="64" rx="9" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+      <rect x="802" width="186" height="64" rx="9" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+      <text x="895" y="41">本卡内存</text>
+    </g>
+  </defs>
+  <rect width="1040" height="836" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <g id="ccu-architecture">
+      <text x="520" y="51" font-size="31" font-weight="700">昇腾 950 的集合通信加速单元 CCU</text>
+      <g id="management">
+        <rect x="26" y="76" width="988" height="232" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+        <text x="48" y="114" text-anchor="start">管理模块 CCUM</text>
+        <g fill="#ffffff" stroke="#8ba9ca" stroke-width="2">
+          <rect x="48" y="134" width="208" height="56" rx="9"/>
+          <rect x="375" y="234" width="244" height="54" rx="9"/>
+          <rect x="788" y="234" width="204" height="54" rx="9"/>
+        </g>
+        <g fill="#fff4df" stroke="#d4aa60" stroke-width="2">
+          <rect x="339" y="119" width="320" height="56" rx="9"/>
+          <rect x="333" y="124" width="320" height="56" rx="9"/>
+          <rect x="327" y="129" width="320" height="56" rx="9"/>
+          <rect x="321" y="134" width="320" height="56" rx="9"/>
+          <rect x="724" y="134" width="268" height="56" rx="9"/>
+        </g>
+        <text x="152" y="171">任务调用接口</text>
+        <text x="481" y="171">Mission Commander</text>
+        <text x="858" y="171">指令执行单元</text>
+        <text x="497" y="269">规约调用接口</text>
+        <text x="890" y="269">URMA 调用接口</text>
+        <g fill="none" stroke="#45586b" stroke-width="4" stroke-linejoin="round" marker-end="url(#end)">
+          <path d="M257 162 H312"/>
+          <path d="M660 162 H715"/>
+          <path d="M806 191 V212 H497 V225"/>
+          <path d="M890 191 V225"/>
+        </g>
+      </g>
+      <g id="ccu-agents">
+        <use xlink:href="#agent" x="26" y="352"/>
+        <use xlink:href="#ellipsis" x="404" y="430"/>
+        <use xlink:href="#agent" x="426" y="352"/>
+      </g>
+      <g id="urma">
+        <rect x="802" y="419" width="176" height="74" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+        <text x="890" y="450">URMA</text>
+        <text x="890" y="478" font-size="22" font-weight="500" fill="#45586b">数据搬运</text>
+      </g>
+      <g id="calls" fill="none" stroke="#45586b" stroke-width="4" stroke-linejoin="round">
+        <path d="M497 289 V330"/>
+        <circle cx="497" cy="330" r="5" fill="#45586b" stroke="none"/>
+        <g marker-end="url(#end)">
+          <path d="M497 330 H297 V410"/>
+          <path d="M497 330 H697 V410"/>
+          <path d="M890 289 V410"/>
+        </g>
+      </g>
+      <g id="ports" transform="translate(0 530)">
+        <use xlink:href="#port" x="26"/>
+        <use xlink:href="#port" x="258"/>
+        <use xlink:href="#ellipsis" x="520" y="24"/>
+        <use xlink:href="#port" x="574"/>
+        <use xlink:href="#port" x="806"/>
+      </g>
+    </g>
+    <g id="sum-example">
+      <path d="M26 606 H1014" stroke="#d8e0e7" stroke-width="2"/>
+      <text x="520" y="649" font-size="28" font-weight="700">求和规约的两种数据路径示例</text>
+      <g id="aiv-example" transform="translate(26 671)">
+        <use xlink:href="#reduction-lane"/>
+        <text x="446" y="41">AIV 累加</text>
+        <text x="699" y="28" font-size="22" font-weight="500" fill="#45586b">读写部分和</text>
+        <path d="M605 44 H793" stroke="#45586b" stroke-width="4" marker-start="url(#start)" marker-end="url(#end)"/>
+      </g>
+      <g id="ccu-ms-example" transform="translate(26 748)">
+        <use xlink:href="#reduction-lane"/>
+        <text x="446" y="27" font-size="24">CCU 累加（MS 模式）</text>
+        <text x="446" y="53" font-size="21" font-weight="500" fill="#45586b">部分和保存在片上暂存区</text>
+        <text x="699" y="28" font-size="22" font-weight="500" fill="#45586b">写回结果</text>
+        <path d="M597 44 H793" stroke="#45586b" stroke-width="4" marker-end="url(#end)"/>
+      </g>
+    </g>
+  </g>
+</svg>

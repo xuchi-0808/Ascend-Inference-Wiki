@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">昇腾 A2、A3 的典型数据流</title>
+  <desc id="description">红色箭头表示读入，蓝色箭头表示写回。AIC 通过 MTE2 将数据读入 L1，再通过 MTE1 分别送到 L0A 和 L0B。Cube 的计算结果存入 L0C，经 FixPipe 写回。AIV 通过 MTE2 将数据读入 UB，Vector 计算后将结果存回 UB，再由 MTE3 写回。两类核共享 L2 Cache，读取时若命中 L2，就不必再从 HBM 取数。</desc>
+  <defs>
+    <marker id="read" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#cf462b"/>
+    </marker>
+    <marker id="write" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#236bc4"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="520" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#192b3d">
+    <text x="26" y="46" font-size="31" font-weight="700">昇腾 A2、A3 的典型数据流</text>
+    <g id="legend" font-size="23" font-weight="500">
+      <path d="M745 37 H798" stroke="#cf462b" stroke-width="4" marker-end="url(#read)"/>
+      <text x="812" y="45">读入</text>
+      <path d="M951 37 H898" stroke="#236bc4" stroke-width="4" marker-end="url(#write)"/>
+      <text x="965" y="45">写回</text>
+    </g>
+    <g id="cores">
+      <rect x="304" y="76" width="710" height="232" rx="14" fill="#f5f8fb"/>
+      <rect x="304" y="326" width="710" height="168" rx="14" fill="#f5f8fb"/>
+      <g font-size="23" font-weight="600" fill="#45586b">
+        <text x="324" y="112">AIC</text>
+        <text x="324" y="362">AIV</text>
+      </g>
+    </g>
+    <g id="storage" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2">
+      <rect x="26" y="230" width="92" height="110" rx="10"/>
+      <rect x="172" y="76" width="112" height="418" rx="12"/>
+      <rect x="396" y="158" width="82" height="62" rx="9"/>
+      <rect x="596" y="130" width="88" height="50" rx="9"/>
+      <rect x="596" y="198" width="88" height="50" rx="9"/>
+      <rect x="900" y="158" width="88" height="62" rx="9"/>
+      <rect x="396" y="391" width="288" height="80" rx="9"/>
+    </g>
+    <g id="compute" fill="#e5f5ef" stroke="#69a794" stroke-width="2">
+      <rect x="736" y="130" width="112" height="118" rx="9"/>
+      <rect x="736" y="391" width="252" height="80" rx="9"/>
+    </g>
+    <g id="dataflow" fill="none" stroke-width="4" stroke-linejoin="round">
+      <g id="input" stroke="#cf462b" marker-end="url(#read)">
+        <path d="M119 267 H170"/>
+        <path d="M285 189 H394"/>
+        <path d="M479 189 H559 V155 H594"/>
+        <path d="M559 189 V223 H594"/>
+        <path d="M685 155 H734"/>
+        <path d="M685 223 H734"/>
+        <path d="M285 411 H394"/>
+        <path d="M685 411 H734"/>
+      </g>
+      <g id="output" stroke="#236bc4" marker-end="url(#write)">
+        <path d="M171 303 H120"/>
+        <path d="M849 189 H898"/>
+        <path d="M944 221 V280 H286"/>
+        <path d="M735 451 H686"/>
+        <path d="M395 451 H286"/>
+      </g>
+    </g>
+    <g id="units" font-size="25" font-weight="600" text-anchor="middle">
+      <text x="72" y="294">HBM</text>
+      <text x="228" y="278">L2</text>
+      <text x="228" y="307">Cache</text>
+      <text x="437" y="198">L1</text>
+      <text x="640" y="164">L0A</text>
+      <text x="640" y="232">L0B</text>
+      <text x="792" y="198">Cube</text>
+      <text x="944" y="198">L0C</text>
+      <text x="540" y="440">Unified Buffer (UB)</text>
+      <text x="862" y="440">Vector</text>
+    </g>
+    <g id="transfer-units" font-size="21" font-weight="500" text-anchor="middle" fill="#45586b">
+      <text x="340" y="176">MTE2</text>
+      <text x="519" y="176">MTE1</text>
+      <text x="891" y="268">FixPipe</text>
+      <text x="340" y="400">MTE2</text>
+      <text x="340" y="440">MTE3</text>
+    </g>
+  </g>
+</svg>

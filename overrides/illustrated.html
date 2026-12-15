@@ -1,0 +1,104 @@
+{% extends "main.html" %}
+
+{% block htmltitle %}
+  {% set heading = page.toc | first %}
+  {% if heading and heading.level == 1 %}
+    <title>{{ heading.title | striptags | e }} - {{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <style>
+    .figure-zoom {
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+      color: var(--md-default-fg-color--light);
+    }
+    .figure-zoom img { display: block; margin: auto; }
+    .figure-zoom span {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .2rem;
+      margin-top: .25rem;
+      font-size: .65rem;
+    }
+    .figure-zoom span svg { width: .85rem; height: .85rem; }
+    .figure-zoom:hover { color: var(--md-accent-fg-color); }
+    .figure-viewer {
+      max-width: 96vw;
+      max-height: 94dvh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: .4rem;
+      background: var(--md-default-bg-color);
+      color: var(--md-default-fg-color);
+    }
+    .figure-viewer::backdrop { background: rgb(0 0 0 / 72%); }
+    .figure-viewer form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: .8rem;
+      font-size: .7rem;
+    }
+    .figure-viewer button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+    .figure-viewer form span { color: var(--md-default-fg-color--light); }
+    @media (min-width: 1084px) {
+      .figure-viewer form span { display: none; }
+    }
+    .figure-viewer div {
+      max-height: calc(94dvh - 44px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: white;
+    }
+    .figure-viewer img { display: block; max-width: 1440px; }
+    html:has(.figure-viewer[open]) { overflow: hidden; }
+  </style>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <template id="figure-zoom">
+    <button class="figure-zoom" type="button" aria-haspopup="dialog">
+      <span class="md-icon">{% include ".icons/material/magnify-plus-outline.svg" %}放大查看</span>
+    </button>
+  </template>
+  <dialog class="figure-viewer" aria-label="查看大图">
+    <form method="dialog">
+      <a target="_blank" rel="noopener">打开原图 ↗</a>
+      <span>滑动查看细节</span>
+      <button class="md-icon" aria-label="关闭大图" autofocus>{% include ".icons/material/close.svg" %}</button>
+    </form>
+    <div tabindex="0" role="region" aria-label="可滚动的图片"><img alt=""></div>
+  </dialog>
+  <script>
+    (() => {
+      const viewer = document.querySelector(".figure-viewer");
+      if (!viewer.showModal) return;
+      const template = document.getElementById("figure-zoom");
+      const enlarged = viewer.querySelector("img");
+      document.querySelectorAll("article > p > img:only-child").forEach(image => {
+        const button = template.content.firstElementChild.cloneNode(true);
+        image.replaceWith(button);
+        button.prepend(image);
+        button.addEventListener("click", () => {
+          enlarged.src = image.currentSrc || image.src;
+          enlarged.alt = image.alt;
+          viewer.querySelector("a").href = enlarged.src;
+          viewer.showModal();
+          enlarged.parentElement.scrollTo(0, 0);
+        });
+      });
+      viewer.addEventListener("click", event => {
+        if (event.target === viewer) viewer.close();
+      });
+    })();
+  </script>
+{% endblock %}

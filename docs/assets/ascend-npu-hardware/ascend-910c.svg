@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="412" viewBox="0 0 1040 412"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Ascend 910C NPU</title>
+  <desc id="description">两个计算 Die 的环形总线通过 SIO 相连。每侧总线上方连接 STARS、SDMA、HBM 和 PCIe，下方连接 DVPP、24 个 AIC、48 个 AIV 和 8 个 CPU，左侧还画有 DSA。两侧各通过 PA 连接 8 个网口。</desc>
+  <defs>
+    <g id="bus-and-interfaces">
+      <path d="M42 150 V198 M131 150 V198 M213 150 V198 M290 150 V198" stroke="#45586b" stroke-width="3"/>
+      <g stroke-width="2">
+        <rect x="0" y="96" width="84" height="54" rx="9" fill="#fff4df" stroke="#d4aa60"/>
+        <rect x="92" y="96" width="78" height="54" rx="9" fill="#ffffff" stroke="#8ba9ca"/>
+        <rect x="178" y="96" width="70" height="54" rx="9" fill="#eaf2fc" stroke="#8ba9ca"/>
+        <rect x="256" y="96" width="68" height="54" rx="9" fill="#ffffff" stroke="#8ba9ca"/>
+      </g>
+      <g stroke="#236bc4" stroke-width="2">
+        <rect x="6" y="188" width="312" height="76" rx="38" fill="#bedbfb"/>
+        <rect x="20" y="202" width="284" height="48" rx="24" fill="#ffffff"/>
+      </g>
+      <text x="42" y="130">STARS</text>
+      <text x="131" y="130">SDMA</text>
+      <text x="213" y="130">HBM</text>
+      <text x="290" y="130">PCIe</text>
+      <text x="162" y="235" font-size="25">Ring Bus</text>
+    </g>
+    <g id="ports">
+      <rect x="-30" y="193" width="60" height="66" rx="9" fill="#f5f8fb" stroke="#a2b3c4" stroke-width="2"/>
+      <text y="220">网口</text>
+      <text y="246">×8</text>
+    </g>
+  </defs>
+  <rect width="1040" height="412" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="21" font-weight="600">
+    <text x="520" y="48" font-size="31" font-weight="700">Ascend 910C NPU</text>
+    <g fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2">
+      <rect x="80" y="76" width="398" height="312" rx="14"/>
+      <rect x="562" y="76" width="398" height="312" rx="14"/>
+    </g>
+    <g id="interconnect">
+      <path d="M70 226 H146 M458 226 H582 M894 226 H970" stroke="#45586b" stroke-width="3"/>
+      <g fill="#ffffff" stroke="#8ba9ca" stroke-width="2">
+        <rect x="90" y="199" width="44" height="54" rx="9"/>
+        <rect x="488" y="199" width="64" height="54" rx="9"/>
+        <rect x="906" y="199" width="44" height="54" rx="9"/>
+      </g>
+      <text x="112" y="233">PA</text>
+      <text x="520" y="234" font-size="23">SIO</text>
+      <text x="928" y="233">PA</text>
+      <use xlink:href="#ports" x="40"/>
+      <use xlink:href="#ports" x="1000"/>
+    </g>
+    <g id="left-die" transform="translate(140 0)">
+      <path d="M34 254 V302 M104 254 V302 M170 254 V302 M236 254 V302 M298 254 V302" stroke="#45586b" stroke-width="3"/>
+      <use xlink:href="#bus-and-interfaces"/>
+      <g fill="#e5f5ef" stroke="#69a794" stroke-width="2">
+        <rect x="0" y="302" width="68" height="66" rx="9"/>
+        <rect x="74" y="302" width="60" height="66" rx="9"/>
+        <rect x="140" y="302" width="60" height="66" rx="9"/>
+        <rect x="206" y="302" width="60" height="66" rx="9"/>
+        <rect x="272" y="302" width="52" height="66" rx="9"/>
+      </g>
+      <text x="34" y="342" font-size="20">DVPP</text>
+      <text x="104" y="329">AIC</text>
+      <text x="104" y="355">×24</text>
+      <text x="170" y="329">AIV</text>
+      <text x="170" y="355">×48</text>
+      <text x="236" y="329">CPU</text>
+      <text x="236" y="355">×8</text>
+      <text x="298" y="342" font-size="20">DSA</text>
+    </g>
+    <g id="right-die" transform="translate(576 0)">
+      <path d="M42 254 V302 M131 254 V302 M213 254 V302 M290 254 V302" stroke="#45586b" stroke-width="3"/>
+      <use xlink:href="#bus-and-interfaces"/>
+      <g fill="#e5f5ef" stroke="#69a794" stroke-width="2">
+        <rect x="0" y="302" width="84" height="66" rx="9"/>
+        <rect x="92" y="302" width="78" height="66" rx="9"/>
+        <rect x="178" y="302" width="70" height="66" rx="9"/>
+        <rect x="256" y="302" width="68" height="66" rx="9"/>
+      </g>
+      <text x="42" y="342" font-size="20">DVPP</text>
+      <text x="131" y="329">AIC</text>
+      <text x="131" y="355">×24</text>
+      <text x="213" y="329">AIV</text>
+      <text x="213" y="355">×48</text>
+      <text x="290" y="329">CPU</text>
+      <text x="290" y="355">×8</text>
+    </g>
+  </g>
+</svg>

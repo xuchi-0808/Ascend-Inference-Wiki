@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="612" viewBox="0 0 1040 612"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">昇腾 950 的任务调度器 STARS 2.0</title>
+  <desc id="description">参考《昇腾 950 NPU 架构白皮书》图 4-11 绘制。STARS 从任务队列中取出任务，经高速控制总线 HSCB 调度 AIV 和 AIC，经片上网络 NoC 调度 UB DMA、SDMA、CCU、CPU 和 DVPP。</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#45586b"/>
+    </marker>
+    <g id="task-queue">
+      <rect x="-52" width="104" height="180" rx="9" fill="#ffffff"/>
+      <path d="M-52 144 H52 V171 Q52 180 43 180 H-43 Q-52 180 -52 171 Z" fill="#eaf2fc"/>
+      <g fill="none" stroke="#8ba9ca" stroke-width="2">
+        <rect x="-52" width="104" height="180" rx="9"/>
+        <path d="M-52 36 H52 M-52 72 H52 M-52 108 H52 M-52 144 H52"/>
+      </g>
+      <text y="170" font-size="23">Task</text>
+    </g>
+    <g id="more-units" fill="#45586b" stroke="none">
+      <circle cx="42" cy="48" r="1.8"/>
+      <circle cx="47.5" cy="48" r="1.8"/>
+      <circle cx="53" cy="48" r="1.8"/>
+    </g>
+    <g id="unit-stack" stroke-width="2">
+      <rect x="-32" y="8" width="90" height="72" rx="9"/>
+      <rect x="-58" y="16" width="90" height="72" rx="9"/>
+      <use xlink:href="#more-units" x="-2"/>
+    </g>
+    <g id="core-stack" stroke-width="2">
+      <rect x="-32" width="90" height="72" rx="9"/>
+      <rect x="-52" y="8" width="90" height="72" rx="9"/>
+      <rect x="-58" y="16" width="90" height="72" rx="9"/>
+      <use xlink:href="#more-units"/>
+    </g>
+  </defs>
+  <rect width="1040" height="612" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <g id="stars">
+      <rect x="132" y="24" width="776" height="328" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <text x="520" y="66" font-size="31" font-weight="700">昇腾 950 的任务调度器 STARS 2.0</text>
+      <g id="queues" transform="translate(0 88)">
+        <use xlink:href="#task-queue" x="208"/>
+        <use xlink:href="#task-queue" x="334"/>
+        <use xlink:href="#task-queue" x="460"/>
+        <g fill="#45586b">
+          <circle cx="536" cy="90" r="3.5"/>
+          <circle cx="548" cy="90" r="3.5"/>
+          <circle cx="560" cy="90" r="3.5"/>
+        </g>
+        <use xlink:href="#task-queue" x="636"/>
+      </g>
+      <g id="scheduler">
+        <rect x="156" y="282" width="532" height="48" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+        <text x="429" y="314">任务调度（Sched）</text>
+      </g>
+      <g id="scheduling-features" font-size="23">
+        <g fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2">
+          <rect x="712" y="88" width="172" height="50" rx="9"/>
+          <rect x="712" y="152" width="172" height="50" rx="9"/>
+          <rect x="712" y="216" width="172" height="50" rx="9"/>
+          <rect x="712" y="280" width="172" height="50" rx="9"/>
+        </g>
+        <text x="798" y="121">Notify Sync</text>
+        <text x="798" y="185">Conds</text>
+        <text x="798" y="249">Profiling</text>
+        <text x="798" y="313">Fusion</text>
+      </g>
+    </g>
+    <g id="interconnects">
+      <g fill="#bedbfb" stroke="#236bc4" stroke-width="2">
+        <rect x="26" y="402" width="272" height="54" rx="27"/>
+        <rect x="334" y="402" width="680" height="54" rx="27"/>
+      </g>
+      <text x="169" y="438" font-size="23">高速控制总线（HSCB）</text>
+      <text x="681" y="438" font-size="23">片上网络（NoC）</text>
+    </g>
+    <g id="dispatch" fill="none" stroke="#45586b" stroke-width="4" stroke-linejoin="round">
+      <path d="M422 331 V376"/>
+      <g marker-end="url(#arrow)">
+        <path d="M422 376 H162 V400"/>
+        <path d="M422 376 H674 V400"/>
+      </g>
+      <circle cx="422" cy="376" r="5" fill="#45586b" stroke="none"/>
+      <g id="hscb-links" marker-end="url(#arrow)">
+        <path d="M94 457 V498"/>
+        <path d="M230 457 V498"/>
+      </g>
+      <g id="noc-links" marker-end="url(#arrow)">
+        <path d="M402 457 V506"/>
+        <path d="M538 457 V506"/>
+        <path d="M674 457 V506"/>
+        <path d="M810 457 V506"/>
+        <path d="M946 457 V506"/>
+      </g>
+    </g>
+    <g id="execution-units" transform="translate(0 500)">
+      <g fill="#e5f5ef" stroke="#69a794">
+        <use xlink:href="#core-stack" x="94"/>
+        <use xlink:href="#core-stack" x="230"/>
+      </g>
+      <g fill="#eaf2fc" stroke="#8ba9ca">
+        <use xlink:href="#unit-stack" x="402"/>
+        <use xlink:href="#unit-stack" x="538"/>
+      </g>
+      <use xlink:href="#unit-stack" x="674" fill="#ffef9d" stroke="#d4aa60"/>
+      <use xlink:href="#unit-stack" x="810" fill="#e5f5ef" stroke="#69a794"/>
+      <use xlink:href="#unit-stack" x="946" fill="#f5f8fb" stroke="#a2b3c4"/>
+      <g font-size="23">
+        <text x="81" y="60">AIV</text>
+        <text x="217" y="60">AIC</text>
+        <text x="389" y="47">UB<tspan x="389" dy="26">DMA</tspan></text>
+        <text x="525" y="60">SDMA</text>
+        <text x="661" y="60">CCU</text>
+        <text x="797" y="60">CPU</text>
+        <text x="933" y="60">DVPP</text>
+      </g>
+    </g>
+  </g>
+</svg>

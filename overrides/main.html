@@ -6,12 +6,14 @@
   - 显示在每页导航栏上方；读者可点 ✕ 关闭，关闭状态存在其浏览器
     sessionStorage（非 cookie）：本次浏览器会话内不再出现，下次
     打开浏览器重新提醒一次；公告文字变化后会立即重新提醒
-  - 支持多条公告轮播：在 .announce-slider 里多放几个 <p> 即可，
+  - 支持多条公告轮播：在下方 announcements 中填写公告文字，每条一个字符串，
     只有一条时静态展示；浏览器禁用 JS 时退化为纵向列表
-  - 无公告时：清空下方 block 的内容即可，横幅整条消失（不要删除本文件）
+  - 无公告时将 announcements 设为空列表，横幅整条消失（不要删除本文件）
   - 维护规则见 CONTRIBUTING.md「首页 News 与公告横幅维护」
 -#}
 {% block announce %}
+  {%- set announcements = [] -%}
+  {%- if announcements %}
   <style>
     /* —— 高度统一 ——
        Material 会在大屏断点放大根字号（20→22→24px），横幅若用 rem 会跟着
@@ -37,7 +39,9 @@
   </style>
 
   <div class="announce-slider">
-    <p class="is-active">📣 预计 12 月 14 日发布 A2 / A3 / A5 NPU 硬件文档，具体篇目标题待定。</p>
+    {% for announcement in announcements %}
+      <p{% if loop.first %} class="is-active"{% endif %}>{{ announcement }}</p>
+    {% endfor %}
   </div>
 
   <script>
@@ -79,4 +83,5 @@
       } catch (e) {}
     })();
   </script>
+  {%- endif -%}
 {% endblock %}

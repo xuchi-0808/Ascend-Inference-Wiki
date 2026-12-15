@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="546" viewBox="0 0 1040 546"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Atlas 950 SuperPoD 的两级 UB 交换与刀片内直连</title>
+  <desc id="description">左侧选取两个计算柜，仅示意一组交换链路。每个计算柜的八块计算刀片都接入柜内的 L1 灵衢互联刀片。两柜的 L1 分别连接到上方的两台 L2 交换设备。跨柜通信经过源柜 L1、互联柜 L2 和目标柜 L1。右侧放大计算柜 B 的第八块计算刀片，八颗 950DT 通过二十八条链路两两直连。</desc>
+  <defs>
+    <g id="blade">
+      <path d="M0 -38 V0" stroke="#45586b" stroke-width="3"/>
+      <rect x="-13" width="26" height="50" rx="6" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+    </g>
+    <g id="compute-rack">
+      <rect width="280" height="260" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <g id="first-tier">
+        <rect x="14" y="20" width="252" height="60" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+        <text x="140" y="58" font-size="24">L1 灵衢互联刀片</text>
+      </g>
+      <g id="compute-blades" transform="translate(0 118)" font-size="21">
+        <use xlink:href="#blade" x="28"/>
+        <use xlink:href="#blade" x="60"/>
+        <use xlink:href="#blade" x="92"/>
+        <use xlink:href="#blade" x="124"/>
+        <use xlink:href="#blade" x="156"/>
+        <use xlink:href="#blade" x="188"/>
+        <use xlink:href="#blade" x="220"/>
+        <use xlink:href="#blade" x="252"/>
+        <text x="28" y="32">1</text>
+        <text x="60" y="32">2</text>
+        <text x="92" y="32">3</text>
+        <text x="124" y="32">4</text>
+        <text x="156" y="32">5</text>
+        <text x="188" y="32">6</text>
+        <text x="220" y="32">7</text>
+        <text x="252" y="32">8</text>
+      </g>
+      <text x="140" y="204" font-size="21" font-weight="500" fill="#45586b">8 块计算刀片 · 64 颗 NPU</text>
+    </g>
+    <g id="blade-mesh">
+      <g fill="none" stroke="#45586b" stroke-width="3" stroke-opacity=".68" stroke-linejoin="round">
+        <path d="M-56 -135 H56 L135 -56 V56 L56 135 H-56 L-135 56 V-56 Z"/>
+        <path d="M-56 -135 L135 -56 L56 135 L-135 56 Z"/>
+        <path d="M56 -135 L135 56 L-56 135 L-135 -56 Z"/>
+        <path d="M-56 -135 L135 56 L-135 56 L56 -135 L56 135 L-135 -56 L135 -56 L-56 135 Z"/>
+        <path d="M-56 -135 L56 135 M56 -135 L-56 135 M135 -56 L-135 56 M135 56 L-135 -56"/>
+      </g>
+      <g fill="#e5f5ef" stroke="#69a794" stroke-width="2">
+        <circle cx="-56" cy="-135" r="24"/>
+        <circle cx="56" cy="-135" r="24"/>
+        <circle cx="135" cy="-56" r="24"/>
+        <circle cx="135" cy="56" r="24"/>
+        <circle cx="56" cy="135" r="24"/>
+        <circle cx="-56" cy="135" r="24"/>
+        <circle cx="-135" cy="56" r="24"/>
+        <circle cx="-135" cy="-56" r="24"/>
+      </g>
+      <text x="-56" y="-126">0</text>
+      <text x="56" y="-126">1</text>
+      <text x="135" y="-47">2</text>
+      <text x="135" y="65">3</text>
+      <text x="56" y="144">4</text>
+      <text x="-56" y="144">5</text>
+      <text x="-135" y="65">6</text>
+      <text x="-135" y="-47">7</text>
+    </g>
+  </defs>
+  <rect width="1040" height="546" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <text x="520" y="50" font-size="31" font-weight="700">Atlas 950 SuperPoD 的两级 UB 交换与刀片内直连</text>
+    <g id="second-tier">
+      <rect x="26" y="78" width="584" height="130" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <text x="318" y="115">灵衢互联柜</text>
+      <rect x="40" y="132" width="252" height="56" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+      <rect x="344" y="132" width="252" height="56" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+      <text x="166" y="168" font-size="24">L2 交换设备 1</text>
+      <text x="470" y="168" font-size="24">L2 交换设备 2</text>
+    </g>
+    <g id="compute-racks">
+      <use xlink:href="#compute-rack" x="26" y="260"/>
+      <use xlink:href="#compute-rack" x="330" y="260"/>
+      <text x="166" y="500">计算柜 A</text>
+      <text x="470" y="500">计算柜 B</text>
+    </g>
+    <g id="clos-links" fill="none" stroke="#45586b" stroke-width="4">
+      <path d="M126 188 V280 M510 188 V280 M206 188 L430 280"/>
+      <path d="M330 229.07 L306 238.93" stroke="#ffffff" stroke-width="12"/>
+      <path d="M430 188 L206 280"/>
+    </g>
+    <g id="blade-detail">
+      <rect x="654" y="78" width="360" height="442" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <path d="M595 378 L654 78 M595 428 L654 520" stroke="#8ba9ca" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+      <text x="834" y="115">计算柜 B 的 8 号刀片</text>
+      <use xlink:href="#blade-mesh" x="834" y="301"/>
+      <text x="834" y="498" font-size="23">8 颗 950DT 通过 UB 两两直连</text>
+    </g>
+  </g>
+</svg>

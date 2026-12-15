@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="620" viewBox="0 0 1040 620"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Ascend 950DT NPU</title>
+  <desc id="description">两个 AI Die 通过 D2D 互联，各自通过 D2D 连接外侧的 IO Die。每个 AI Die 的上方和下方各连接一个内存模块，共四个。AI Die 内标出了 AI Core、AI CPU、STARS 2.0 和 L2 缓存。</desc>
+  <defs>
+    <marker id="start" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M12 0 L0 6 L12 12 Z" fill="#45586b"/>
+    </marker>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#45586b"/>
+    </marker>
+    <g id="memory-module">
+      <rect x="-124" width="248" height="52" rx="9" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+      <text y="34" font-size="23">Global Memory</text>
+    </g>
+    <g id="memory-links" fill="none" stroke="#45586b" stroke-width="4" marker-start="url(#start)" marker-end="url(#end)">
+      <path d="M-62 134 V158"/>
+      <path d="M62 134 V158"/>
+      <path d="M-62 512 V536"/>
+      <path d="M62 512 V536"/>
+    </g>
+    <g id="io-die">
+      <rect x="-62" y="166" width="124" height="338" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <text y="202">IO Die</text>
+      <g fill="#ffffff" stroke="#8ba9ca" stroke-width="2">
+        <rect x="-51" y="246" width="102" height="68" rx="9"/>
+        <rect x="-51" y="384" width="102" height="68" rx="9"/>
+      </g>
+      <text y="287" font-size="21">PCIe 5.0</text>
+      <text y="425" font-size="21">灵衢 2.0</text>
+    </g>
+    <g id="l2-cache">
+      <rect x="-124" width="248" height="44" rx="9" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+      <text y="30" font-size="22">L2 Cache</text>
+    </g>
+    <g id="ai-die">
+      <rect x="-138" y="166" width="276" height="338" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <use xlink:href="#l2-cache" y="220"/>
+      <rect x="-124" y="278" width="248" height="74" rx="9" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+      <text y="324" font-size="27">AI Core</text>
+      <use xlink:href="#l2-cache" y="444"/>
+    </g>
+    <g id="ai-cpu">
+      <rect x="-53" y="366" width="106" height="64" rx="9" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+      <text y="406" font-size="22">AI CPU</text>
+    </g>
+    <g id="scheduler">
+      <rect x="-65" y="366" width="130" height="64" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+      <text y="406" font-size="22">STARS 2.0</text>
+    </g>
+    <g id="io-d2d">
+      <text y="328" font-size="21" fill="#45586b">D2D</text>
+      <path d="M-24 344 H24" stroke="#45586b" stroke-width="4" marker-start="url(#start)" marker-end="url(#end)"/>
+    </g>
+    <g id="ai-d2d">
+      <text y="-16" font-size="21" fill="#45586b">D2D</text>
+      <path d="M-32 0 H32" stroke="#45586b" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1040" height="620" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <text x="520" y="48" font-size="31" font-weight="700">Ascend 950DT NPU</text>
+    <g id="global-memory">
+      <use xlink:href="#memory-module" x="350" y="74"/>
+      <use xlink:href="#memory-module" x="690" y="74"/>
+      <use xlink:href="#memory-module" x="350" y="544"/>
+      <use xlink:href="#memory-module" x="690" y="544"/>
+      <use xlink:href="#memory-links" x="350"/>
+      <use xlink:href="#memory-links" x="690"/>
+    </g>
+    <use xlink:href="#io-die" x="86"/>
+    <use xlink:href="#io-die" x="954"/>
+    <g id="ai-die-0" transform="translate(350 0)">
+      <use xlink:href="#ai-die"/>
+      <text y="202">AI Die 0</text>
+      <use xlink:href="#ai-cpu" x="-71"/>
+      <use xlink:href="#scheduler" x="59"/>
+    </g>
+    <g id="ai-die-1" transform="translate(690 0)">
+      <use xlink:href="#ai-die"/>
+      <text y="202">AI Die 1</text>
+      <use xlink:href="#scheduler" x="-59"/>
+      <use xlink:href="#ai-cpu" x="71"/>
+    </g>
+    <g id="die-interconnect">
+      <use xlink:href="#io-d2d" x="180"/>
+      <use xlink:href="#ai-d2d" x="520" y="258"/>
+      <use xlink:href="#ai-d2d" x="520" y="470"/>
+      <use xlink:href="#io-d2d" x="860"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="696" viewBox="0 0 1040 696"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">昇腾 950DT 的 Roofline 图（FP16 矩阵乘法，32 个 AIC）</title>
+  <desc id="description">横轴为算术强度，纵轴为理论性能上限。红色斜线对应 4 TB/s 读取带宽，蓝色水平线对应 432 TFLOPS 的 Cube 峰值。取两者中较低的部分得到实线。算术强度为 10 FLOP/B 时，上限为 40 TFLOPS。两条线在 108 FLOP/B 处相交，左侧受访存带宽限制，右侧受算力限制。</desc>
+  <rect width="1040" height="696" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#192b3d">
+    <text x="100" y="46" font-size="31" font-weight="700">昇腾 950DT 的 Roofline 图</text>
+    <text x="1000" y="45" text-anchor="end" font-size="22" fill="#46586a">FP16 矩阵乘法 · 32 个 AIC</text>
+
+    <g id="limits" transform="translate(100 600) scale(5 -1)">
+      <path d="M0 0 L108 432 V0 Z" fill="#fff4ef"/>
+      <path d="M108 0 V432 H180 V0 Z" fill="#eef5ff"/>
+      <path d="M0 100 H180 M0 200 H180 M0 300 H180 M0 400 H180 M0 500 H180"
+            fill="none" stroke="#d8e0e7" stroke-width="1.25"/>
+    </g>
+    <g id="axes" fill="none" stroke="#506275" stroke-width="2">
+      <path d="M100 78 V600 H1000"/>
+      <path d="M93 100 H100 M93 168 H100 M93 200 H100 M93 300 H100 M93 400 H100 M93 500 H100 M93 560 H100"/>
+      <path d="M100 600 V607 M150 600 V607 M250 600 V607 M400 600 V607 M550 600 V607 M640 600 V607 M700 600 V607 M850 600 V607 M1000 600 V607"/>
+    </g>
+    <g fill="#45586b" font-size="21">
+      <g text-anchor="end">
+        <text x="83" y="107">500</text>
+        <text x="83" y="175" font-weight="700" fill="#195da8">432</text>
+        <text x="83" y="207">400</text>
+        <text x="83" y="307">300</text>
+        <text x="83" y="407">200</text>
+        <text x="83" y="507">100</text>
+        <text x="83" y="567" fill="#087558" font-weight="700">40</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="100" y="633">0</text>
+        <text x="150" y="633" fill="#087558" font-weight="700">10</text>
+        <text x="250" y="633">30</text>
+        <text x="400" y="633">60</text>
+        <text x="550" y="633">90</text>
+        <text x="640" y="633" fill="#192b3d" font-weight="700">108</text>
+        <text x="700" y="633">120</text>
+        <text x="850" y="633">150</text>
+        <text x="1000" y="633">180</text>
+      </g>
+    </g>
+    <g font-size="24" font-weight="500" text-anchor="middle">
+      <text transform="translate(32 339) rotate(-90)">理论性能上限（TFLOPS）</text>
+      <text x="550" y="675">算术强度（FLOP/B）</text>
+    </g>
+
+    <g id="guides" fill="none">
+      <path d="M640 168 V600" stroke="#617282" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M100 560 H150 V600" stroke="#087558" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M100 168 H640" stroke="#75a2d8" stroke-width="3" stroke-dasharray="11 8"/>
+      <path d="M640 168 L752.5 78" stroke="#e6927a" stroke-width="3" stroke-dasharray="11 8"/>
+    </g>
+    <g id="roofline" fill="none" stroke-width="6">
+      <path d="M100 600 L640 168" stroke="#cf462b"/>
+      <path d="M640 168 H1000" stroke="#236bc4"/>
+    </g>
+    <g font-size="24" font-weight="600">
+      <text transform="translate(354 396.8) rotate(-38.65981)" y="-17" text-anchor="middle" fill="#af351d">内存读取带宽 4 TB/s</text>
+      <text x="984" y="149" text-anchor="end" fill="#195da8">Cube 峰值 432 TFLOPS</text>
+    </g>
+    <g text-anchor="middle">
+      <g fill="#a53620">
+        <text x="453" y="443" font-size="26" font-weight="600">访存带宽受限</text>
+        <text x="453" y="473" font-size="21">Memory-bound</text>
+      </g>
+      <g fill="#185ca7">
+        <text x="820" y="443" font-size="26" font-weight="600">算力受限</text>
+        <text x="820" y="473" font-size="21">Compute-bound</text>
+      </g>
+    </g>
+
+    <g id="ridge">
+      <text x="605" y="138" font-size="23" text-anchor="end" font-weight="600">拐点 108 FLOP/B</text>
+      <path d="M613 133 L640 168" stroke="#435468" stroke-width="1.8" fill="none"/>
+      <circle cx="640" cy="168" r="8" fill="#192b3d" stroke="#ffffff" stroke-width="3"/>
+    </g>
+    <g id="example" fill="#087558">
+      <path d="M150 560 H200" fill="none" stroke="#087558" stroke-width="1.8"/>
+      <circle cx="150" cy="560" r="10" stroke="#ffffff" stroke-width="3"/>
+      <text x="212" y="568" font-size="23" font-weight="600">10 FLOP/B → 40 TFLOPS</text>
+    </g>
+  </g>
+</svg>

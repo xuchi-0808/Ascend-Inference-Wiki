@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="354" viewBox="0 0 1040 354"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Atlas 950 SuperPoD 中一颗 950DT 的 UB 端口</title>
+  <desc id="description">按用途排列，不表示物理编号。芯片的十八个端口各有每秒 112 GB 的双向带宽，全部合计每秒 2016 GB。七个端口直连同刀片的七颗 NPU，八个端口接入交换网络，合计每秒 1680 GB。另三个端口不计入卡间带宽。</desc>
+  <defs>
+    <rect id="port" width="42" height="48" rx="8" stroke-width="2"/>
+  </defs>
+  <rect width="1040" height="354" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <text x="520" y="50" font-size="31" font-weight="700">一颗 950DT 的 18 个 UB 端口</text>
+    <g id="chip-bandwidth">
+      <text x="520" y="99">芯片双向带宽上限　18 × 112 = 2016 GB/s</text>
+      <path d="M38 135 V120 H1002 V135" fill="none" stroke="#45586b" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g id="direct-links">
+      <g fill="#e5f5ef" stroke="#69a794">
+        <use xlink:href="#port" x="38" y="149"/>
+        <use xlink:href="#port" x="90" y="149"/>
+        <use xlink:href="#port" x="142" y="149"/>
+        <use xlink:href="#port" x="194" y="149"/>
+        <use xlink:href="#port" x="246" y="149"/>
+        <use xlink:href="#port" x="298" y="149"/>
+        <use xlink:href="#port" x="350" y="149"/>
+      </g>
+      <text x="215" y="235">7 个用于刀片内直连</text>
+    </g>
+    <g id="switched-links">
+      <g fill="#fff4df" stroke="#d4aa60">
+        <use xlink:href="#port" x="418" y="149"/>
+        <use xlink:href="#port" x="470" y="149"/>
+        <use xlink:href="#port" x="522" y="149"/>
+        <use xlink:href="#port" x="574" y="149"/>
+        <use xlink:href="#port" x="626" y="149"/>
+        <use xlink:href="#port" x="678" y="149"/>
+        <use xlink:href="#port" x="730" y="149"/>
+        <use xlink:href="#port" x="782" y="149"/>
+      </g>
+      <text x="621" y="235">8 个接入交换网络</text>
+    </g>
+    <g id="other-ports">
+      <g fill="#f5f8fb" stroke="#a2b3c4">
+        <use xlink:href="#port" x="856" y="149"/>
+        <use xlink:href="#port" x="908" y="149"/>
+        <use xlink:href="#port" x="960" y="149"/>
+      </g>
+      <g font-size="21" font-weight="500" fill="#45586b">
+        <text x="929" y="233">其余 3 个</text>
+        <text x="929" y="263">不计入卡间带宽</text>
+      </g>
+    </g>
+    <g id="npu-bandwidth">
+      <path d="M38 255 V270 H824 V255" fill="none" stroke="#45586b" stroke-width="3" stroke-linejoin="round"/>
+      <text x="431" y="317">卡间双向带宽合计　15 × 112 = 1680 GB/s</text>
+    </g>
+  </g>
+</svg>

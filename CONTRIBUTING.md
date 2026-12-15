@@ -68,6 +68,7 @@ tags:
 | --- | --- |
 | 模型 | Qwen3, DeepSeek |
 | 框架/工具 | vllm-ascend, vllm, CANN, AISBench, NetLoader, aria2c |
+| 硬件/通信 | NPU, 硬件架构, 集合通信 |
 | 并行/技术 | MLA, MoE, TP, DP, MTP, PD分离, 并行, lm-head |
 | 操作 | 编译安装, 部署, 量化, 下载, 源码追踪 |
 | 场景 | 双机, 并发, 挂起, 环境 |
@@ -102,6 +103,8 @@ tags:
 2. 机制（怎么工作）
 3. 取舍（优点 / 代价 / 对比方案）
 
+架构图等配图缩小后看不清标注时，可以在 frontmatter 中加 `template: illustrated.html`。正文中独占一段的 Markdown 图片支持点击放大，按 Esc 或点关闭按钮返回原处。
+
 ### 设计方案
 
 frontmatter 加 `status` 字段（取值 `draft` / `accepted` / `superseded`）。正文：
@@ -134,10 +137,10 @@ frontmatter 加 `status` 字段（取值 `draft` / `accepted` / `superseded`）�
 
 顶部公告横幅定义在 `overrides/main.html` 的 `{% block announce %}`，两者分工：**News 记录"内容变了什么"，横幅通知"现在正在发生什么"**（服务故障、维护窗口、征稿等需要全站可见的时效性信息）。
 
-- 优先单条；确有多条同时有效时用轮播（`overrides/main.html` 的 `.announce-slider` 里多放一个 `<p>` 即可），**最多 3 条**，每条写清「什么事 + 影响 + 预期」（何时恢复/是否需要读者做什么）
+- 将公告文字填入 `overrides/main.html` 中的 `announcements` 列表，每条一个字符串。优先单条，多条自动轮播，**最多 3 条**。每条写清「什么事 + 影响 + 预期」（何时恢复/是否需要读者做什么）
 - 轮播对读者是整体一条横幅：**修改任何一条都会让整个横幅对所有读者重新弹出**，所以只在真正需要全员知晓时改动，错别字修正除外
 - 读者点 ✕ 后，本次浏览器会话内不再出现（sessionStorage，非 cookie）；下次打开浏览器重新提醒一次
-- 公告失效（如故障恢复）后清空 block 内容，横幅整条消失；若值得留档，在 News 表补一行
+- 公告失效后将 `announcements` 设为 `[]`，横幅整条消失。若值得留档，在 News 表补一行
 - 短暂、只与单篇内容相关的说明放该文档内，不占横幅
 - **长期有效的入口不放横幅**：横幅每次打开浏览器都会重新弹出，只留给会过期的通知。例如「想看什么内容 → 去 GitHub 提 issue」这个入口放在首页（`docs/index.md` 首屏，样式是 `stylesheets/extra.css` 的 `.issue-cta`）
 

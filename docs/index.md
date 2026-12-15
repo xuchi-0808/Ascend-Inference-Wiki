@@ -23,11 +23,11 @@ comments: false
 
 | 日期 | 更新 |
 | --- | --- |
+| 2026-12-15 | 新增 [《昇腾 NPU 硬件指南——从计算核到超节点》](explanations/ascend-npu-hardware.md)（原理解析）。用 14 张图对比 A2、A3 和 A5，讲解算子如何搬运数据、计算核如何协作，以及多卡推理时数据怎样跨节点传输。 |
 | 2026-11-26 | 首页加了「想看什么内容」入口：想看的文档、感兴趣的主题，可以到 GitHub 提 issue，每条都会跟进，进展回复在 issue 里。 |
 | 2026-11-10 | 内容清理：把《Qwen3-235B-A22B 双机 vllm serve 手动启动命令》《从 nightly CI 流水线日志提取测试拉起方式》《双机 nightly 测试手动拉起经验总结》《vllm-ascend 双机环境调试踩坑记录》和三篇早期原理解析（DSV3.2 O 矩阵切分、O-Proj Module-Level TP、lm-head TP 源码追踪）挪进了[博客](blog/index.md)，保留原写作日期，排在时间线后段；操作指南不再分子类，两篇指南直接列出；博客从此兼收旧文档存档。 |
 | 2026-10-31 | 页面顶部加了公告栏：多条公告轮流显示，点 ✕ 关掉后本次浏览不再弹出；公告栏和 News 各管什么，写进了贡献指南（CONTRIBUTING）。 |
 | 2026-08-24 | 新增 [《vLLM Ascend Profiling 分析指南》](explanations/ascend-profiling-analysis.md)（原理解析）：讲怎么读 profiling 产物（`kernel_details.csv`、`trace_view.json`），配了共享专家多流 CV 掩盖、host bound 空泡定位、多卡对齐与快慢卡分析三个实际案例，附 36 张配图。 |
-| 2026-08-18 | 新增 [《vLLM 权重加载与基础并行策略（TP、EP）》](explanations/vllm-weight-loading-tp-ep.md)（原理解析）：讲清楚一份 checkpoint 是怎么变成每张卡上的权重切片的——loader 怎么选、EP 下怎么过滤、WeightsMapper 怎么映射、权重按 TP/EP 怎么切，以及怎么加快加载、跨实例怎么取权重，附流程图。 |
 
 ---
 

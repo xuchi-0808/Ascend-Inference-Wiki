@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="570" viewBox="0 0 1040 570"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">昇腾 950DT 的 AI Core（1C2V）</title>
+  <desc id="description">一个 AI Core 由一个 AIC 和两个 AIV 组成。图中以 FixPipe 双目标模式为例，Cube 的结果保存在 L0C 中，FixPipe 将矩阵块按行平分，前半块写入 AIV 0 的 UB，后半块写入 AIV 1 的 UB。两个 AIV 各有 256 KB 的 UB。红色箭头表示读入，蓝色箭头表示写入。</desc>
+  <defs>
+    <marker id="read" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#cf462b"/>
+    </marker>
+    <marker id="write" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#236bc4"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="570" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#192b3d">
+    <text x="26" y="46" font-size="31" font-weight="700">昇腾 950DT 的 AI Core（1C2V）</text>
+    <g id="legend" font-size="23" font-weight="500">
+      <path d="M745 37 H798" stroke="#cf462b" stroke-width="4" marker-end="url(#read)"/>
+      <text x="812" y="45">读入</text>
+      <path d="M898 37 H951" stroke="#236bc4" stroke-width="4" marker-end="url(#write)"/>
+      <text x="965" y="45">写入</text>
+    </g>
+    <g id="core-groups" fill="#f5f8fb">
+      <rect x="26" y="76" width="988" height="194" rx="14"/>
+      <rect x="26" y="294" width="672" height="116" rx="14"/>
+      <rect x="26" y="430" width="672" height="116" rx="14"/>
+      <g text-anchor="middle" fill="#45586b" font-size="25" font-weight="600">
+        <text x="90" y="182">AIC</text>
+        <text x="90" y="361">AIV 0</text>
+        <text x="90" y="497">AIV 1</text>
+      </g>
+    </g>
+    <g id="storage" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2">
+      <rect x="156" y="130" width="152" height="86" rx="9"/>
+      <rect x="384" y="98" width="176" height="60" rx="9"/>
+      <rect x="384" y="188" width="176" height="60" rx="9"/>
+      <rect x="824" y="130" width="156" height="86" rx="9"/>
+      <rect x="460" y="312" width="204" height="80" rx="9"/>
+      <rect x="460" y="448" width="204" height="80" rx="9"/>
+    </g>
+    <g id="compute" fill="#e5f5ef" stroke="#69a794" stroke-width="2">
+      <rect x="626" y="98" width="132" height="150" rx="9"/>
+      <rect x="156" y="312" width="204" height="80" rx="9"/>
+      <rect x="156" y="448" width="204" height="80" rx="9"/>
+    </g>
+    <g id="matrix-multiply" fill="none" stroke-width="4" stroke-linejoin="round">
+      <g stroke="#cf462b" marker-end="url(#read)">
+        <path d="M309 173 H346 V128 H382"/>
+        <path d="M346 173 V218 H382"/>
+        <path d="M561 128 H624"/>
+        <path d="M561 218 H624"/>
+      </g>
+      <path d="M759 173 H822" stroke="#236bc4" marker-end="url(#write)"/>
+    </g>
+    <g id="fixpipe-dual-destination" fill="none" stroke="#236bc4" stroke-width="4" stroke-linejoin="round">
+      <path d="M902 217 V488 H666" marker-end="url(#write)"/>
+      <path d="M902 352 H666" marker-end="url(#write)"/>
+      <circle cx="902" cy="352" r="5" fill="#236bc4" stroke="none"/>
+    </g>
+    <g id="vector-compute" fill="none" stroke-width="4">
+      <g stroke="#cf462b" marker-end="url(#read)">
+        <path d="M459 333 H362"/>
+        <path d="M459 469 H362"/>
+      </g>
+      <g stroke="#236bc4" marker-end="url(#write)">
+        <path d="M361 371 H458"/>
+        <path d="M361 507 H458"/>
+      </g>
+    </g>
+    <g id="unit-labels" font-size="25" font-weight="600" text-anchor="middle">
+      <text x="232" y="167">L1</text>
+      <text x="472" y="137">L0A<tspan dx="16" font-weight="500" font-size="22">64 KB</tspan></text>
+      <text x="472" y="227">L0B<tspan dx="16" font-weight="500" font-size="22">64 KB</tspan></text>
+      <text x="692" y="182">Cube</text>
+      <text x="902" y="167">L0C</text>
+      <text x="258" y="346">Vector</text>
+      <text x="258" y="482">Vector</text>
+      <text x="562" y="346">UB 0</text>
+      <text x="562" y="482">UB 1</text>
+      <g font-size="22" font-weight="500">
+        <text x="232" y="196">512 KB</text>
+        <text x="902" y="196">256 KB</text>
+        <text x="258" y="375">SIMD / SIMT</text>
+        <text x="258" y="511">SIMD / SIMT</text>
+        <text x="562" y="375">256 KB</text>
+        <text x="562" y="511">256 KB</text>
+      </g>
+    </g>
+    <g id="transfer-labels" fill="#45586b" font-size="23" font-weight="500" text-anchor="middle">
+      <text x="961" y="291">FixPipe</text>
+      <text x="790" y="337">前半块</text>
+      <text x="790" y="473">后半块</text>
+    </g>
+  </g>
+</svg>

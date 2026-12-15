@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Gather 读取 128 B 时的 L2 回填</title>
+  <desc id="description">一条 512 B 的缓存行分为 4 个 128 B 的扇区。Gather 只读取偏移 128 至 255 B 的数据，且未命中 L2。A2、A3 按整行回填 512 B，其中 128 B 有效。A5 按扇区回填 128 B，全部有效。</desc>
+  <rect width="1040" height="350" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" font-size="25" font-weight="600">
+    <text x="26" y="46" font-size="31" font-weight="700">Gather 读取 128 B 时的 L2 回填</text>
+    <g id="legend" font-size="22" font-weight="500">
+      <rect x="662" y="24" width="30" height="22" rx="4" fill="#236bc4"/>
+      <text x="704" y="44">有效数据</text>
+      <rect x="824" y="24" width="30" height="22" rx="4" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+      <text x="866" y="44">额外回填的数据</text>
+    </g>
+    <g id="cache-line" text-anchor="middle">
+      <text x="91" y="108" font-size="23">A5 缓存行</text>
+      <text x="91" y="140" font-size="22" font-weight="500" fill="#45586b">512 B</text>
+      <rect x="174" y="76" width="576" height="88" rx="9" fill="#f5f8fb" stroke="#a2b3c4" stroke-width="2"/>
+      <path d="M606 76 V164" stroke="#a2b3c4" stroke-width="2"/>
+      <rect x="318" y="76" width="144" height="88" fill="#236bc4"/>
+      <g font-size="23">
+        <text x="246" y="112">Sector 0</text>
+        <text x="390" y="112" fill="#ffffff">Sector 1</text>
+        <text x="534" y="112">Sector 2</text>
+        <text x="678" y="112">Sector 3</text>
+      </g>
+      <g font-size="21" font-weight="500" fill="#45586b">
+        <text x="246" y="143">0–127 B</text>
+        <text x="390" y="143" fill="#ffffff">128–255 B</text>
+        <text x="534" y="143">256–383 B</text>
+        <text x="678" y="143">384–511 B</text>
+      </g>
+    </g>
+    <g id="column-labels" fill="#45586b" text-anchor="middle" font-size="22" font-weight="500">
+      <text x="818" y="128">回填量</text>
+      <text x="946" y="128">有效数据占比</text>
+    </g>
+    <g id="whole-line-refill" text-anchor="middle">
+      <text x="91" y="211">A2、A3</text>
+      <text x="91" y="241" fill="#45586b" font-size="21" font-weight="500">整行回填</text>
+      <rect x="174" y="190" width="576" height="56" rx="9" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+      <rect x="318" y="190" width="144" height="56" fill="#236bc4"/>
+      <text x="390" y="226" fill="#ffffff" font-size="23">128 B</text>
+      <text x="818" y="227">512 B</text>
+      <text x="946" y="227">25%</text>
+    </g>
+    <g id="sector-refill" text-anchor="middle">
+      <text x="91" y="292">A5</text>
+      <text x="91" y="322" fill="#45586b" font-size="21" font-weight="500">按扇区回填</text>
+      <rect x="174" y="271" width="576" height="56" rx="9" fill="none" stroke="#b8c8d8" stroke-width="2" stroke-dasharray="7 6"/>
+      <rect x="318" y="271" width="144" height="56" fill="#236bc4"/>
+      <text x="390" y="307" fill="#ffffff" font-size="23">128 B</text>
+      <text x="818" y="308">128 B</text>
+      <text x="946" y="308">100%</text>
+    </g>
+  </g>
+</svg>

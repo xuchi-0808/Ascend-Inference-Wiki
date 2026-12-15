@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="544" viewBox="0 0 1040 544"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">CloudMatrix384 超节点的两级 HCCS 交换（灵衢 1.0）</title>
+  <desc id="description">图中画出 48 个计算节点中的两个。每个节点的 8 颗 910C 和 4 颗 Host CPU 接入 7 颗一级 1520 交换芯片。节点内通信只经过 HCCS-L1。跨节点通信从源节点的 HCCS-L1 经 HCCS-L2 到达目标节点的 HCCS-L1，二级交换也使用 1520 芯片。连线按层级合并，不表示物理线缆数量。</desc>
+  <defs>
+    <g id="npu">
+      <rect width="25" height="32" rx="5" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+    </g>
+    <g id="cpu">
+      <rect width="25" height="32" rx="5" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2"/>
+    </g>
+    <g id="node">
+      <rect width="458" height="292" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <path d="M229 -52 V24 M155 118 V162 M369 118 V162" fill="none" stroke="#45586b" stroke-width="4"/>
+      <g id="first-tier">
+        <rect x="22" y="24" width="414" height="94" rx="9" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+        <text x="229" y="62">HCCS-L1 · 节点内交换</text>
+        <text x="229" y="97" fill="#45586b" font-size="22" font-weight="500">1520 交换芯片 × 7</text>
+      </g>
+      <g id="processors" transform="translate(0 26)">
+        <use xlink:href="#npu" x="30" y="136"/>
+        <use xlink:href="#npu" x="62" y="136"/>
+        <use xlink:href="#npu" x="94" y="136"/>
+        <use xlink:href="#npu" x="126" y="136"/>
+        <use xlink:href="#npu" x="158" y="136"/>
+        <use xlink:href="#npu" x="190" y="136"/>
+        <use xlink:href="#npu" x="222" y="136"/>
+        <use xlink:href="#npu" x="254" y="136"/>
+        <use xlink:href="#cpu" x="308" y="136"/>
+        <use xlink:href="#cpu" x="340" y="136"/>
+        <use xlink:href="#cpu" x="372" y="136"/>
+        <use xlink:href="#cpu" x="404" y="136"/>
+        <path d="M30 136 H279 M308 136 H429" stroke="#45586b" stroke-width="3" fill="none"/>
+        <text x="155" y="207" font-size="23">910C × 8</text>
+        <text x="369" y="207" font-size="22">Host CPU × 4</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="1040" height="544" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <text x="520" y="50" font-size="31" font-weight="700">CloudMatrix384 超节点的两级 HCCS 交换（灵衢 1.0）</text>
+    <g id="second-tier">
+      <rect x="26" y="78" width="988" height="94" rx="14" fill="#fff4df" stroke="#d4aa60" stroke-width="2"/>
+      <text x="520" y="116">HCCS-L2 · 跨节点交换</text>
+      <text x="520" y="151" fill="#45586b" font-size="22" font-weight="500">1520 交换芯片</text>
+    </g>
+    <g id="compute-nodes">
+      <use xlink:href="#node" x="26" y="224"/>
+      <use xlink:href="#node" x="556" y="224"/>
+      <text x="255" y="499" fill="#45586b" font-size="22" font-weight="500">计算节点 1</text>
+      <text x="785" y="499" fill="#45586b" font-size="22" font-weight="500">计算节点 48</text>
+      <g fill="#45586b">
+        <circle cx="505" cy="295" r="3.5"/>
+        <circle cx="520" cy="295" r="3.5"/>
+        <circle cx="535" cy="295" r="3.5"/>
+      </g>
+    </g>
+  </g>
+</svg>
