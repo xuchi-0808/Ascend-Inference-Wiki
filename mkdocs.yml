@@ -99,8 +99,6 @@ nav:
       - guides/index.md
       - guides/environment/building-vllm-ascend-from-source.md
       - guides/environment/download-from-cmc-with-aria2c.md
-  - 参考手册:
-      - reference/index.md
   - 原理解析:
       - explanations/index.md
       - 昇腾 NPU 硬件指南: explanations/ascend-npu-hardware.md
@@ -109,6 +107,8 @@ nav:
   - 设计方案:
       - design/index.md
       - design/wiki-information-architecture.md
+  - 参考手册:
+      - reference/index.md
   - 博客:
       - blog/index.md
   - 标签: tags.md
