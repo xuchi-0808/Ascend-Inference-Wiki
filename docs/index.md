@@ -7,13 +7,13 @@ comments: false
 昇腾（Ascend）大模型推理开发经验沉淀 —— 面向社区与 AI Agent 的 AI Infra 知识库。
 
 - [开始阅读](guides/environment/building-vllm-ascend-from-source.md)
-- [GitHub 仓库 ↗](https://github.com/xuchi-0808/Ascend-Inference-wiki)
+- [GitHub 仓库 ↗](https://github.com/xuchi-0808/Ascend-Inference-Wiki)
 
 <div class="issue-cta" markdown>
 
 **想看什么内容**
 
-有想看的文档，或者对某个主题感兴趣，都可以[去 GitHub 提个 issue](https://github.com/xuchi-0808/Ascend-Inference-wiki/issues/new)。每条都会跟进，进展直接回复在 issue 里。
+有想看的文档，或者对某个主题感兴趣，都可以[去 GitHub 提个 issue](https://github.com/xuchi-0808/Ascend-Inference-Wiki/issues/new)。每条都会跟进，进展直接回复在 issue 里。
 
 </div>
 
@@ -43,7 +43,7 @@ comments: false
 
 ## 关于本站
 
-本站由 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) 构建，托管于 [Read the Docs](https://readthedocs.org)。文档以 Markdown 编写，源码在 [GitHub](https://github.com/xuchi-0808/Ascend-Inference-wiki)。
+本站由 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) 构建，托管于 [Read the Docs](https://readthedocs.org)。文档以 Markdown 编写，源码在 [GitHub](https://github.com/xuchi-0808/Ascend-Inference-Wiki)。
 
 ## 评论与交流
 

@@ -194,4 +194,4 @@ docs/
 └── about.md
 ```
 
-有问题或想法，欢迎在 [Discussions](https://github.com/xuchi-0808/Ascend-Inference-wiki/discussions) 提出。
+有问题或想法，欢迎在 [Discussions](https://github.com/xuchi-0808/Ascend-Inference-Wiki/discussions) 提出。

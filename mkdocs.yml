@@ -3,8 +3,8 @@ site_description: 昇腾推理开发经验 wiki
 site_author: 推理开发部
 site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://ascend-inference-wiki.readthedocs.io/"]
 
-repo_url: https://github.com/xuchi-0808/Ascend-Inference-wiki
-repo_name: Ascend-Inference-wiki
+repo_url: https://github.com/xuchi-0808/Ascend-Inference-Wiki
+repo_name: Ascend-Inference-Wiki
 edit_uri: edit/master/docs/
 
 docs_dir: docs
@@ -117,7 +117,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/xuchi-0808/Ascend-Inference-wiki
+      link: https://github.com/xuchi-0808/Ascend-Inference-Wiki
 
 extra_css:
   - stylesheets/extra.css

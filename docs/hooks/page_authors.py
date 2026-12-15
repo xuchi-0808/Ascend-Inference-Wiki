@@ -10,7 +10,7 @@ from functools import cache
 
 import requests
 
-REPO = "xuchi-0808/Ascend-Inference-wiki"
+REPO = "xuchi-0808/Ascend-Inference-Wiki"
 
 _log = logging.getLogger("mkdocs.hooks.page_authors")
 _session = requests.Session()
