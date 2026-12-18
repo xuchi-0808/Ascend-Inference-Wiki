@@ -50,9 +50,9 @@ Nightly-A2 流水线 GSM8K accuracy 从 96.875%（5/9）骤降至 0%（5/10）�
 | 项目 | 配置 |
 |------|------|
 | 镜像 | 2026-04-28（CANN 8.5.1 + 驱动 25.5.0 C23） |
-| Node 0 | 80.48.37.227（Leader） |
-| Node 1 | 80.48.37.228（Worker / Headless） |
-| 权重 | /mnt/share/weights/Qwen3-235B-A22B-W8A8 |
+| Node 0 | `<leader_ip>`（Leader） |
+| Node 1 | `<worker_ip>`（Worker / Headless） |
+| 权重 | `<model_weights_dir>` |
 | 网卡 | enp189s0f0（RoCE 跨机互联） |
 | 分布式 | 2 节点 x 8 NPU，TP=8, DP=2, EP=16 |
 
